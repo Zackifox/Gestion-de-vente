@@ -1,0 +1,109 @@
+
+
+
+"""
+INSTRUCTIONS D'INSTALLATION ET CONFIGURATION
+
+1. Créer un projet Django :
+   mkdir inventory_management
+   cd inventory_management
+   django-admin startproject inventory_management .
+
+2. Créer la structure des applications :
+   mkdir apps
+   cd apps
+   python ../manage.py startapp accounts
+   python ../manage.py startapp products  
+   python ../manage.py startapp inventory
+   cd ..
+
+3. Modifier le settings.py pour utiliser le modèle utilisateur personnalisé :
+   Ajouter à la fin de settings.py :
+   AUTH_USER_MODEL = 'accounts.CustomUser'
+
+4. Créer les répertoires templates et static :
+   mkdir templates
+   mkdir static
+   mkdir templates/accounts
+   mkdir templates/products
+   mkdir templates/inventory
+
+5. Appliquer les migrations :
+   python manage.py makemigrations accounts
+   python manage.py makemigrations products
+   python manage.py makemigrations inventory
+   python manage.py migrate
+
+6. Créer l'administrateur par défaut :
+   python manage.py create_admin
+
+7. Lancer le serveur :
+   python manage.py runserver
+
+8. Se connecter avec :
+   Username: admin
+   Password: admin123
+
+FONCTIONNALITÉS IMPLÉMENTÉES :
+
+✅ Gestion des utilisateurs (admin seulement)
+   - Liste, création, modification, suppression des utilisateurs
+   - Rôles : Admin, Gestionnaire, Employé
+   - Authentification et autorisation
+
+✅ Gestion des produits
+   - CRUD complet des produits
+   - Catégories de produits
+   - SKU unique par produit
+
+✅ Inventaire
+   - Suivi des mouvements d'inventaire (entrées/sorties)
+   - Calcul automatique du stock actuel
+   - Alertes de stock faible
+
+✅ Statistiques et histogrammes
+   - Graphiques en secteurs pour les catégories
+   - Statistiques détaillées
+   - Tableau de bord avec métriques clés
+
+✅ Interface utilisateur complète
+   - Design responsive avec Bootstrap 5
+   - Navigation intuitive
+   - Messages de confirmation/erreur
+   - Icônes Font Awesome
+
+✅ Sécurité
+   - Contrôle d'accès basé sur les rôles
+   - Authentification requise
+   - CSRF protection
+
+STRUCTURE DE LA BASE DE DONNÉES :
+
+- CustomUser : Utilisateurs avec rôles
+- Category : Catégories de produits  
+- Product : Produits avec prix, SKU, etc.
+- InventoryMovement : Mouvements d'stock (IN/OUT)
+
+PERMISSIONS :
+
+- Administrateur : Accès complet + gestion utilisateurs
+- Gestionnaire/Employé : Accès aux produits et inventaire
+- Tous : Peuvent voir les statistiques et leur profil
+"""
+
+
+
+
+# === Déploiement en production ===
+"""
+POUR LE DÉPLOIEMENT EN PRODUCTION :
+
+1. Modifier settings.py :
+   - DEBUG = False
+   - Ajouter votre domaine dans ALLOWED_HOSTS
+   - Utiliser une vraie base de données (PostgreSQL recommandée)
+   - Configurer les fichiers statiques avec collectstatic
+
+2. Variables d'environnement :
+   - SECRET_KEY dans une variable d'environnement
+   - Informations de base de données

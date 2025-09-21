@@ -1,0 +1,55 @@
+<!-- === templates/accounts/login.html === -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Connexion - Gestion des Articles{% endblock %}
+
+{% block content %}
+<br><br><br><br><br><br>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                 <div class="card-header">
+                    <div class="logo">
+                <h1 class="text-center">Ig<span>O</span>Shop</h1><br>
+               <div class="text-center">
+                     <img src="{% static 'logo.png' %}" alt="Logo IgOShop" class="img-fluid" style="max-height: 100px;">
+                </div><br>
+
+               <!-- <h3 class="text-center"><i class="fas fa-sign-in-alt"></i> Connexion</h3> -->
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3 text-center">
+                        <label for="{{ form.username.id_for_label }}" class="d-grid">Nom d'utilisateur</label><br>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="text-danger">{{ form.username.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3 text-center">
+                        <label for="{{ form.password.id_for_label }}" class="d-grid">Mot de passe</label><br>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <div class="text-danger">{{ form.password.errors }}</div>
+                        {% endif %}
+                    </div><br>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Se connecter
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-3 text-center">
+                    <small class="text-muted">
+                        &copy; 2024 IgOShop. Tous droits réservés.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

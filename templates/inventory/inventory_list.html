@@ -1,0 +1,69 @@
+<!-- === templates/inventory/inventory_list.html === -->
+{% extends 'base.html' %}
+
+{% block title %}Inventaire{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-warehouse"></i> Inventaire</h2>
+    <div>
+        <a href="{% url 'inventory:movement_create' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Nouveau Mouvement
+        </a>
+        <a href="{% url 'inventory:stock_alerts' %}" class="btn btn-warning">
+            <i class="fas fa-exclamation-triangle"></i> Alertes Stock
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>SKU</th>
+                        <th>Prix unitaire</th>
+                        <th>Stock actuel</th>
+                        <th>Valeur stock</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>
+                            <strong>{{ product.name }}</strong>
+                        </td>
+                        <td><span class="badge bg-secondary">{{ product.category.name }}</span></td>
+                        <td><code>{{ product.sku }}</code></td>
+                        <td>{{ product.price }}€</td>
+                        <td>
+                            <span class="badge bg-{% if product.current_stock < 10 %}danger{% elif product.current_stock < 50 %}warning{% else %}success{% endif %}">
+                                {{ product.current_stock }}
+                            </span>
+                        </td>
+                        <td>{{ product.price|floatformat:2 }}€</td>
+                        <td>
+                            {% if product.current_stock < 10 %}
+                                <span class="badge bg-danger">Stock Faible</span>
+                            {% elif product.current_stock < 50 %}
+                                <span class="badge bg-warning">Stock Moyen</span>
+                            {% else %}
+                                <span class="badge bg-success">Stock OK</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">Aucun produit trouvé.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
